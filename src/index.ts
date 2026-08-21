@@ -1,5 +1,6 @@
 import express from "express";
 import { randomUUID } from "node:crypto";
+import { pathToFileURL } from "node:url";
 
 const port = Number(process.env.PORT ?? 3000);
 const app = express();
@@ -220,10 +221,12 @@ app.use((_request, response) => {
 
 export { app };
 
-app.listen(port, () => {
-  console.log(`Rocket API listening on http://localhost:${port}`);
-});
+const isMainModule =
+  typeof process.argv[1] === "string" &&
+  import.meta.url === pathToFileURL(process.argv[1]).href;
 
-app.listen(port, () => {
-  console.log(`API listening on http://localhost:${port}`);
-});
+if (isMainModule) {
+  app.listen(port, () => {
+    console.log(`Rocket API listening on http://localhost:${port}`);
+  });
+}
