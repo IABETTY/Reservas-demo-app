@@ -45,3 +45,21 @@ Rechazar reservaciones que excedan la disponibilidad de asientos calculada.
 Cancelación de reservaciones y liberación de asientos.
 Procesamiento simulado de pagos para las reservaciones.
 La autenticación y el almacenamiento persistente están fuera del alcance de la fase actual de demostración.
+
+## Desarrollo
+
+Requisitos: Node.js 22 o posterior.
+
+```bash
+npm install
+npm run dev
+```
+
+La API queda disponible en `http://localhost:3000`. Puedes comprobar su estado en `GET /health`.
+
+Para compilar y ejecutar la versión generada:
+
+```bash
+npm run build
+npm start
+```
